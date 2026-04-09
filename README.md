@@ -121,4 +121,4 @@ mysql -u root -p < database.sql
 
 ## 👩‍💻 Author
 
-Harshi
+Harshitha
