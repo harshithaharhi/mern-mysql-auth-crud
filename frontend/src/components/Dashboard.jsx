@@ -17,6 +17,9 @@ export default function Dashboard() {
   });
   const [editId, setEditId] = useState(null);
 
+  // ⭐ NEW STATE (for highlight)
+  const [selectedId, setSelectedId] = useState(null);
+
   const fetchItems = async () => {
     const res = await axios.get("/items");
     setItems(res.data);
@@ -67,53 +70,53 @@ export default function Dashboard() {
   const statusColor = (status) => {
     switch (status) {
       case "active":
-        return "bg-green-100 text-green-600";
+        return "bg-green-200 text-green-800";
       case "pending":
-        return "bg-yellow-100 text-yellow-600";
+        return "bg-yellow-200 text-yellow-800";
       case "completed":
-        return "bg-purple-100 text-purple-600";
+        return "bg-purple-200 text-purple-800";
       default:
-        return "bg-gray-100";
+        return "bg-gray-200 text-gray-800";
     }
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-100 to-gray-200 p-6">
+    <div className="min-h-screen p-6 bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500">
 
       {/* HEADER */}
-      <div className="flex justify-between items-center mb-8">
-        <h1 className="text-3xl font-bold text-gray-700 flex items-center gap-2">
+      <div className="flex justify-between items-center mb-10 text-white">
+        <h1 className="text-4xl font-bold flex items-center gap-2">
           <FaTasks /> Dashboard
         </h1>
 
         <button
           onClick={handleLogout}
-          className="bg-red-500 hover:bg-red-600 text-white px-5 py-2 rounded-lg shadow"
+          className="px-6 py-2 rounded-xl bg-white/20 backdrop-blur-md border border-white/30 hover:bg-white/30 transition"
         >
           Logout
         </button>
       </div>
 
       {/* STATS */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-5 mb-8">
-        <StatCard icon={<FaList />} label="Total" value={stats.total} color="blue" />
-        <StatCard icon={<FaCheckCircle />} label="Active" value={stats.active} color="green" />
-        <StatCard icon={<FaClock />} label="Pending" value={stats.pending} color="yellow" />
-        <StatCard icon={<FaTasks />} label="Completed" value={stats.completed} color="purple" />
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-10">
+        <StatCard icon={<FaList />} label="Total" value={stats.total} />
+        <StatCard icon={<FaCheckCircle />} label="Active" value={stats.active} />
+        <StatCard icon={<FaClock />} label="Pending" value={stats.pending} />
+        <StatCard icon={<FaTasks />} label="Completed" value={stats.completed} />
       </div>
 
       {/* FORM */}
-      <div className="bg-white p-6 rounded-xl shadow mb-8 flex flex-wrap gap-3">
+      <div className="bg-white/20 backdrop-blur-lg p-6 rounded-2xl border border-white/30 shadow-lg mb-10 flex flex-wrap gap-3">
         <input
           placeholder="Title"
-          className="border p-2 rounded flex-1 min-w-[150px]"
+          className="bg-white/30 p-3 rounded-lg flex-1 outline-none text-white placeholder-white"
           value={form.title}
           onChange={(e) => setForm({ ...form, title: e.target.value })}
         />
 
         <input
           placeholder="Description"
-          className="border p-2 rounded flex-1 min-w-[150px]"
+          className="bg-white/30 p-3 rounded-lg flex-1 outline-none text-white placeholder-white"
           value={form.description}
           onChange={(e) =>
             setForm({ ...form, description: e.target.value })
@@ -121,36 +124,45 @@ export default function Dashboard() {
         />
 
         <select
-          className="border p-2 rounded"
+          className="bg-white/30 p-3 rounded-lg text-white outline-none"
           value={form.status}
           onChange={(e) => setForm({ ...form, status: e.target.value })}
         >
-          <option value="active">Active</option>
-          <option value="pending">Pending</option>
-          <option value="completed">Completed</option>
+          <option className="text-black" value="active">Active</option>
+          <option className="text-black" value="pending">Pending</option>
+          <option className="text-black" value="completed">Completed</option>
         </select>
 
         <button
           onClick={handleSubmit}
-          className="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg shadow"
+          className="px-6 py-2 rounded-lg font-semibold bg-white text-purple-600 hover:scale-105 transition"
         >
           {editId ? "Update" : "Add"}
         </button>
       </div>
 
       {/* ITEMS */}
-      <div className="space-y-4">
+      <div className="space-y-5">
         {items.map((item) => (
           <div
             key={item.id}
-            className="bg-white p-5 rounded-xl shadow hover:shadow-lg transition flex justify-between items-center"
+            onClick={() => setSelectedId(item.id)}
+            className={`p-5 rounded-2xl border flex justify-between items-center transition shadow-lg cursor-pointer
+              ${
+                selectedId === item.id
+                  ? "bg-white/40 border-white scale-[1.03] shadow-[0_0_20px_rgba(255,255,255,0.5)]"
+                  : "bg-white/20 border-white/30 hover:scale-[1.02]"
+              }
+            `}
           >
             <div>
-              <h3 className="font-semibold text-lg">{item.title}</h3>
-              <p className="text-gray-600">{item.description}</p>
+              <h3 className="font-semibold text-lg text-white">
+                {item.title}
+              </h3>
+              <p className="text-gray-200">{item.description}</p>
 
               <span
-                className={`text-xs px-2 py-1 rounded mt-1 inline-block ${statusColor(
+                className={`text-xs px-3 py-1 rounded mt-2 inline-block ${statusColor(
                   item.status
                 )}`}
               >
@@ -158,17 +170,23 @@ export default function Dashboard() {
               </span>
             </div>
 
-            <div className="flex gap-2">
+            <div className="flex gap-3">
               <button
-                onClick={() => handleEdit(item)}
-                className="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleEdit(item);
+                }}
+                className="px-4 py-1 rounded-lg bg-blue-500 text-white"
               >
                 Edit
               </button>
 
               <button
-                onClick={() => handleDelete(item.id)}
-                className="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleDelete(item.id);
+                }}
+                className="px-4 py-1 rounded-lg bg-red-500 text-white"
               >
                 Delete
               </button>
@@ -180,20 +198,13 @@ export default function Dashboard() {
   );
 }
 
-/* 🔥 STAT CARD COMPONENT */
-function StatCard({ icon, label, value, color }) {
-  const colors = {
-    blue: "text-blue-500",
-    green: "text-green-500",
-    yellow: "text-yellow-500",
-    purple: "text-purple-500",
-  };
-
+/* STAT CARD */
+function StatCard({ icon, label, value }) {
   return (
-    <div className="bg-white p-5 rounded-xl shadow hover:scale-105 transition text-center">
-      <div className={`text-2xl mb-2 ${colors[color]}`}>{icon}</div>
-      <h3 className="text-gray-500">{label}</h3>
-      <p className={`text-2xl font-bold ${colors[color]}`}>
+    <div className="bg-white/20 backdrop-blur-lg p-5 rounded-2xl border border-white/30 text-center shadow-md hover:scale-105 transition">
+      <div className="text-3xl mb-2 text-white">{icon}</div>
+      <h3 className="text-gray-200">{label}</h3>
+      <p className="text-2xl font-bold text-white">
         {value || 0}
       </p>
     </div>
