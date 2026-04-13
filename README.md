@@ -48,8 +48,10 @@ npm install
 npm run dev
 ```
 
+### 
+```
 
-
+---
 
 ## ⚙️ Frontend Setup
 
@@ -108,4 +110,6 @@ mysql -u root -p < database.sql
 
 ---
 
-## 
+## 👩‍💻 Author
+
+Aysha shariff
