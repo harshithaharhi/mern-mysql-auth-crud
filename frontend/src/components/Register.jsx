@@ -26,8 +26,6 @@ export default function Register() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    console.log("Sending data:", form);
-
     if (
       !form.name ||
       !form.email ||
@@ -47,24 +45,19 @@ export default function Register() {
       toast.success("Registered successfully 🎉");
       navigate("/");
     } catch (err) {
-      console.error(err);
       toast.error(err.response?.data?.msg || "Registration failed");
     }
   };
 
   return (
-    <div className="h-screen flex items-center justify-center bg-gradient-to-br from-green-400 via-blue-500 to-purple-500">
-      
-      <form
-        onSubmit={handleSubmit}
-        className="bg-white/20 backdrop-blur-lg p-10 rounded-2xl shadow-xl w-full max-w-md text-white"
-      >
+    <div className="h-screen flex items-center justify-center bg-gradient-to-br from-green-400 via-blue-500 to-purple-500 animate-gradient">
+      <form className="bg-white/20 backdrop-blur-lg p-8 rounded-2xl shadow-xl w-80 text-white">
         <h2 className="text-3xl font-bold mb-6 text-center">
           Register ✨
         </h2>
 
         {/* NAME */}
-        <div className="flex items-center bg-white/30 p-3 rounded mb-4">
+        <div className="flex items-center bg-white/30 p-2 rounded mb-3">
           <FaUser className="mr-2" />
           <input
             placeholder="Name"
@@ -74,7 +67,7 @@ export default function Register() {
         </div>
 
         {/* EMAIL */}
-        <div className="flex items-center bg-white/30 p-3 rounded mb-4">
+        <div className="flex items-center bg-white/30 p-2 rounded mb-3">
           <FaEnvelope className="mr-2" />
           <input
             type="email"
@@ -85,7 +78,7 @@ export default function Register() {
         </div>
 
         {/* PHONE */}
-        <div className="flex items-center bg-white/30 p-3 rounded mb-4">
+        <div className="flex items-center bg-white/30 p-2 rounded mb-3">
           <FaPhone className="mr-2" />
           <input
             placeholder="Phone"
@@ -95,7 +88,7 @@ export default function Register() {
         </div>
 
         {/* PASSWORD */}
-        <div className="flex items-center bg-white/30 p-3 rounded mb-4">
+        <div className="flex items-center bg-white/30 p-2 rounded mb-3">
           <FaLock className="mr-2" />
           <input
             type={show ? "text" : "password"}
@@ -103,13 +96,13 @@ export default function Register() {
             className="bg-transparent outline-none w-full text-white placeholder-white"
             onChange={(e) => setForm({ ...form, password: e.target.value })}
           />
-          <span onClick={() => setShow(!show)} className="cursor-pointer ml-2">
+          <span onClick={() => setShow(!show)} className="cursor-pointer">
             {show ? <FaEyeSlash /> : <FaEye />}
           </span>
         </div>
 
         {/* CONFIRM PASSWORD */}
-        <div className="flex items-center bg-white/30 p-3 rounded mb-5">
+        <div className="flex items-center bg-white/30 p-2 rounded mb-4">
           <FaLock className="mr-2" />
           <input
             type="password"
@@ -121,14 +114,11 @@ export default function Register() {
           />
         </div>
 
-        <button
-          type="submit"
-          className="w-full bg-white text-green-600 py-3 rounded font-semibold hover:scale-105 transition"
-        >
+        <button className="w-full bg-white text-green-600 py-2 rounded font-semibold hover:scale-105 transition">
           Register
         </button>
 
-        <p className="text-sm text-center mt-5">
+        <p className="text-sm text-center mt-4">
           Already have an account?{" "}
           <Link to="/" className="underline">
             Login

@@ -48,19 +48,8 @@ npm install
 npm run dev
 ```
 
-### Create `.env`
 
-```
-PORT=5000
-DB_HOST=localhost
-DB_USER=root
-DB_PASSWORD=your_password
-DB_NAME=mern_auth_db
-JWT_SECRET=secret123
-JWT_EXPIRE=7d
-```
 
----
 
 ## ⚙️ Frontend Setup
 
@@ -119,6 +108,4 @@ mysql -u root -p < database.sql
 
 ---
 
-## 👩‍💻 Author
-
-Harshitha
+## 

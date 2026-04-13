@@ -31,6 +31,7 @@ export default function Login() {
 
       login(res.data);
 
+      // remember me logic
       if (form.remember) {
         localStorage.setItem("token", res.data.token);
       }
@@ -43,18 +44,17 @@ export default function Login() {
   };
 
   return (
-    <div className="h-screen flex items-center justify-center bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500">
-      
+    <div className="h-screen flex items-center justify-center bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 animate-gradient">
       <form
         onSubmit={handleSubmit}
-        className="bg-white/20 backdrop-blur-lg p-10 rounded-2xl shadow-xl w-full max-w-md text-white"
+        className="bg-white/20 backdrop-blur-lg p-8 rounded-2xl shadow-xl w-80 text-white"
       >
         <h2 className="text-3xl font-bold mb-6 text-center">
           Login 🔐
         </h2>
 
         {/* EMAIL */}
-        <div className="flex items-center bg-white/30 p-3 rounded mb-4">
+        <div className="flex items-center bg-white/30 p-2 rounded mb-3">
           <FaEnvelope className="mr-2" />
           <input
             type="email"
@@ -68,7 +68,7 @@ export default function Login() {
         </div>
 
         {/* PASSWORD */}
-        <div className="flex items-center bg-white/30 p-3 rounded mb-3">
+        <div className="flex items-center bg-white/30 p-2 rounded mb-2">
           <FaLock className="mr-2" />
           <input
             type={show ? "text" : "password"}
@@ -88,7 +88,7 @@ export default function Login() {
         </div>
 
         {/* REMEMBER + FORGOT */}
-        <div className="flex justify-between items-center text-sm mb-5">
+        <div className="flex justify-between items-center text-sm mb-4">
           <label className="flex items-center gap-1 cursor-pointer">
             <input
               type="checkbox"
@@ -106,12 +106,12 @@ export default function Login() {
         </div>
 
         {/* BUTTON */}
-        <button className="w-full bg-white text-purple-600 py-3 rounded font-semibold hover:scale-105 transition">
+        <button className="w-full bg-white text-purple-600 py-2 rounded font-semibold hover:scale-105 transition">
           Login
         </button>
 
         {/* REGISTER LINK */}
-        <p className="text-sm text-center mt-5">
+        <p className="text-sm text-center mt-4">
           Don't have an account?{" "}
           <Link to="/register" className="underline">
             Register

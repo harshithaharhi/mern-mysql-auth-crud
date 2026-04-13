@@ -17,6 +17,7 @@ export default function ForgotPassword() {
 
       toast.success("Token generated");
 
+      // redirect safely
       navigate("/reset-password", {
         state: { token: res.data.token },
       });
@@ -27,30 +28,25 @@ export default function ForgotPassword() {
 
   return (
     <div className="h-screen flex items-center justify-center bg-gradient-to-br from-purple-500 to-blue-500">
-      
       <form
         onSubmit={handleSubmit}
-        className="bg-white/20 backdrop-blur-lg p-10 rounded-2xl shadow-xl w-full max-w-md text-white"
+        className="bg-white/20 p-8 rounded-xl text-white w-80"
       >
-        <h2 className="text-2xl mb-6 text-center">
-          Forgot Password
-        </h2>
+        <h2 className="text-2xl mb-4 text-center">Forgot Password</h2>
 
         <input
           type="email"
           placeholder="Enter email"
-          className="w-full p-3 mb-5 rounded bg-white/30 outline-none placeholder-white"
+          className="w-full p-2 mb-4 rounded bg-white/30"
           onChange={(e) => setEmail(e.target.value)}
         />
 
-        <button className="w-full bg-white text-purple-600 py-3 rounded font-semibold hover:scale-105 transition">
+        <button className="w-full bg-white text-purple-600 py-2 rounded">
           Send
         </button>
 
-        <p className="text-center mt-5">
-          <Link to="/" className="underline">
-            Back
-          </Link>
+        <p className="text-center mt-4">
+          <Link to="/">Back</Link>
         </p>
       </form>
     </div>
